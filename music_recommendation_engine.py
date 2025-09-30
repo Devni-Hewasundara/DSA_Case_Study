@@ -17,7 +17,7 @@ class Song:     #creates a class named songs to store songs with their attribute
         self.danceability = danceability  # Time: 0(1) Space: 0(1) how the songs is good for dancing (0-1)- 0.8-very dancable, 0.2-not dancable
         self.popularity = popularity  # Time: 0(1) Space: 0(1) how popular the song is (0-100) - 90-very popular, 20-not very popular
 
-class User: #creates a class named
+class User: #creates a class named User 
 
     def __init__(self, user_id: str):
         self.user_id = user_id # Time:0(1) Space:0(1) store user name
@@ -25,3 +25,12 @@ class User: #creates a class named
         self.listening_history = deque(maxlen=50)  #  Time:0(1) Space: 0(1) last 50 songs that were listened by user and old songs remove automatically
         self.preferences = {}  #  Time: 0(1) Space: 0(1) Genre preferences of the user
 
+class MusicRecommendationEngine:  #create a class named MusicRecommendationEngine
+
+
+    def __init__(self):
+        # Hash maps for O(1) lookup
+        self.songs = {}  #  Time:0(1) Space: 0(1) song id as the key and song object as value
+        self.users = {}  #  Time:0(1) Space: 0(1)user id as the key and user object as value
+        self.genre_songs = defaultdict(list)  # Time:0(1) Space: 0(1) songs are grouped by its genre
+        self.artist_songs = defaultdict(list)  #  Time: 0(1) Space: 0(1) songs are grouped by artists
